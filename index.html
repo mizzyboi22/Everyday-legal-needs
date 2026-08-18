@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07172d">
+<title>Everyday Legal Needs Consults</title>
+<style>
+:root{--navy:#07172d;--navy2:#102f51;--gold:#e2aa32;--bg:#f5f6f8;--card:#fff;--text:#122033;--muted:#687384;--line:#e5e8ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--text)}
+.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:78px}
+header{background:linear-gradient(145deg,var(--navy),var(--navy2));color:#fff;padding:22px 20px 28px;border-radius:0 0 28px 28px}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-weight:900}.brand small{display:block;color:#cbd5e1;margin-top:3px}
+h1{font-size:28px;line-height:1.08;margin:26px 0 9px}header p{line-height:1.55;color:#d9e2ed;margin:0}.actions{display:flex;gap:10px;margin-top:18px}
+button{font:inherit;cursor:pointer}.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:800}.primary{background:var(--gold);color:var(--navy)}.outline{background:transparent;border:1px solid #71849b;color:#fff}
+main{padding:18px}.view{display:none}.view.active{display:block}.hero{background:linear-gradient(145deg,var(--navy2),var(--navy));color:#fff;border-radius:20px;padding:20px;margin-bottom:22px}.hero h2{margin:0 0 7px}.hero p{font-size:13px;line-height:1.5;color:#d9e2ed}
+.head{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 12px}.head h2{font-size:19px;margin:0}.link,.back{border:0;background:none;color:#956400;font-weight:800}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card,.service,.contact-row{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 6px 20px #07172d0b}.card,.service{cursor:pointer}
+.icon{width:42px;height:42px;border-radius:13px;background:#fff2d1;color:#996900;display:grid;place-items:center;font-size:20px;margin-bottom:10px}.card h3{font-size:14px;margin:0 0 6px}.card p,.service p{font-size:12px;color:var(--muted);line-height:1.45;margin:0}
+.notice{background:#fff8e7;border:1px solid #efd994;border-radius:15px;padding:13px;font-size:12px;line-height:1.5}.service-list{display:grid;gap:10px}.service{display:flex;gap:12px}.service .icon{flex:none;margin:0}.service h3{font-size:14px;margin:2px 0 5px}
+.form{display:grid;gap:12px}.field{display:grid;gap:6px}.field label{font-size:12px;font-weight:800}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff;outline:none}.field textarea{min-height:110px}.full{width:100%}
+.contact{display:grid;gap:10px}.contact-row{display:flex;align-items:center;gap:12px}.contact-row .icon{margin:0;flex:none}.contact-row strong{display:block;font-size:13px}.contact-row span{font-size:12px;color:var(--muted)}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px;z-index:5}.nav{border:0;background:none;color:#687384;font-size:10px;font-weight:700}.nav b{display:block;font-size:19px;margin-bottom:2px}.nav.active{color:#9a6800}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:flex-end}.modal.show{display:flex}.sheet{width:min(520px,100%);margin:auto;background:#fff;border-radius:24px 24px 0 0;padding:22px;max-height:90vh;overflow:auto}
+.toast{position:fixed;bottom:92px;left:50%;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 16px;border-radius:12px;font-size:12px;opacity:0;transition:.2s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){body{padding:20px}.app{border-radius:28px;overflow:hidden;box-shadow:0 20px 60px #07172d22}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="brand"><div class="logo">ELN</div><div><strong>Everyday Legal Needs</strong><small>Consults</small></div></div>
+<h1>Professional legal solutions for everyday life.</h1>
+<p>Practical, reliable and efficient legal services for individuals, entrepreneurs, startups and businesses.</p>
+<div class="actions"><button class="btn primary" onclick="show('booking')">Get Legal Help</button><button class="btn outline" onclick="whatsapp('Hello Everyday Legal Needs Consults, I would like to make a legal enquiry.')">WhatsApp</button></div>
+</header>
+<main>
+<section id="home" class="view active">
+<div class="hero"><h2>Need legal assistance?</h2><p>Tell us what you need and we’ll help you choose the right legal service.</p><button class="btn primary" onclick="show('services')">Explore Services</button></div>
+<div class="head"><h2>Popular services</h2><button class="link" onclick="show('services')">View all</button></div>
+<div class="cards">
+<div class="card" onclick="book('Contract Drafting & Review')"><div class="icon">📄</div><h3>Contracts</h3><p>Clear, enforceable agreements.</p></div>
+<div class="card" onclick="book('Legal Advisory')"><div class="icon">⚖️</div><h3>Legal Advisory</h3><p>Practical advice for your needs.</p></div>
+<div class="card" onclick="book('Property Documentation')"><div class="icon">🏠</div><h3>Property</h3><p>Deeds, transfers and documents.</p></div>
+<div class="card" onclick="book('Affidavits & Statutory Declarations')"><div class="icon">📝</div><h3>Affidavits</h3><p>Declarations and supporting documents.</p></div>
+</div>
+<div class="head" style="margin-top:24px"><h2>Why choose us?</h2></div>
+<div class="notice">✓ Client-focused &nbsp; ✓ Confidential &nbsp; ✓ Timely & efficient &nbsp; ✓ Transparent fees</div>
+</section>
+<section id="services" class="view"><div class="head"><h2>Legal Services</h2></div><div class="service-list" id="servicesList"></div></section>
+<section id="booking" class="view">
+<button class="back" onclick="show('home')">← Back</button><div class="head"><h2>Book a consultation</h2></div>
+<div class="form">
+<div class="field"><label>Full name</label><input id="name" placeholder="Your name"></div>
+<div class="field"><label>Phone / WhatsApp</label><input id="phone" placeholder="080..."></div>
+<div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div>
+<div class="field"><label>Service needed</label><select id="service"></select></div>
+<div class="field"><label>Preferred date</label><input id="date" type="date"></div>
+<div class="field"><label>Brief description</label><textarea id="message" placeholder="Avoid highly sensitive information at this stage."></textarea></div>
+<button class="btn primary full" onclick="submitBooking()">Submit via WhatsApp</button>
+<div class="notice">Your request is an enquiry. The team confirms consultation times after review.</div>
+</div></section>
+<section id="documents" class="view">
+<div class="head"><h2>Document Request</h2></div><div class="hero"><h2>Need a legal document?</h2><p>Request drafting, review or preparation.</p><button class="btn primary" onclick="openDoc()">Start Request</button></div>
+<div class="notice">Contracts, affidavits, statutory declarations, property documentation, wills, notices, letters and due diligence.</div>
+</section>
+<section id="contact" class="view"><div class="head"><h2>Contact Us</h2></div><div class="contact">
+<a href="tel:07026603697" style="text-decoration:none;color:inherit"><div class="contact-row"><div class="icon">☎</div><div><strong>Call / WhatsApp</strong><span>07026603697</span></div></div></a>
+<a href="mailto:legalneeds3@gmail.com" style="text-decoration:none;color:inherit"><div class="contact-row"><div class="icon">✉</div><div><strong>Email</strong><span>legalneeds3@gmail.com</span></div></div></a>
+<div class="contact-row"><div class="icon">⌖</div><div><strong>Location</strong><span>Lagos, Lagos State, Nigeria</span></div></div>
+<button class="btn primary full" onclick="whatsapp('Hello Everyday Legal Needs Consults, I would like to chat with you.')">Chat with us on WhatsApp</button>
+</div></section>
+</main>
+<nav class="bottom">
+<button class="nav active" data-v="home" onclick="show('home')"><b>⌂</b>Home</button><button class="nav" data-v="services" onclick="show('services')"><b>⚖</b>Services</button><button class="nav" data-v="documents" onclick="show('documents')"><b>▣</b>Documents</button><button class="nav" data-v="contact" onclick="show('contact')"><b>☎</b>Contact</button>
+</nav>
+</div>
+<div class="modal" id="modal"><div class="sheet"><button class="back" onclick="closeDoc()">← Close</button><h2>Request a document</h2><div class="form">
+<div class="field"><label>Your name</label><input id="dn" placeholder="Full name"></div><div class="field"><label>Phone / WhatsApp</label><input id="dp" placeholder="080..."></div><div class="field"><label>Document type</label><select id="dt"></select></div><div class="field"><label>Details</label><textarea id="dd" placeholder="Describe what you need."></textarea></div><button class="btn primary full" onclick="submitDoc()">Send via WhatsApp</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const services=[["Contract Drafting & Review","Clear, enforceable agreements.","📄"],["Dispute Resolution","Negotiation, mediation and other strategies.","🤝"],["Property Documentation","Deeds, agreements, transfers and receipts.","🏠"],["Affidavits & Statutory Declarations","Preparation of affidavits and declarations.","📝"],["Legal Advisory","Practical advice for personal and business needs.","⚖️"],["Legal Representation (Through Associates)","Access to experienced practitioners for representation.","👥"],["Legal Opinion","Research-based opinions on legal issues and transactions.","🔎"],["Other Legal Services","Letters, notices, wills, leave to act, due diligence and more.","📁"]];
+const list=document.getElementById('servicesList'),sel=document.getElementById('service'),dt=document.getElementById('dt');
+services.forEach(s=>{list.innerHTML+=`<div class="service" onclick="book('${s[0]}')"><div class="icon">${s[2]}</div><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`;sel.innerHTML+=`<option>${s[0]}</option>`;dt.innerHTML+=`<option>${s[0]}</option>`});
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.v===id));scrollTo(0,0)}
+function book(s){show('booking');sel.value=s}
+function whatsapp(t){window.open('https://wa.me/2347026603697?text='+encodeURIComponent(t),'_blank')}
+function submitBooking(){let n=name.value.trim(),p=phone.value.trim(),e=email.value.trim(),d=date.value;if(!n||!p||!e||!d){toast('Please complete the required fields.');return}let t=`Consultation request\nName: ${n}\nPhone: ${p}\nEmail: ${e}\nService: ${service.value}\nPreferred date: ${d}\nMatter: ${message.value}`;whatsapp(t);toast('Opening WhatsApp…')}
+function openDoc(){modal.classList.add('show')}function closeDoc(){modal.classList.remove('show')}
+function submitDoc(){if(!dn.value.trim()||!dp.value.trim()){toast('Please enter your name and phone number.');return}let t=`Document request\nName: ${dn.value}\nPhone: ${dp.value}\nType: ${dt.value}\nDetails: ${dd.value}`;whatsapp(t);closeDoc();toast('Opening WhatsApp…')}
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2500)}
+</script>
+</body></html>
